@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job board</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 640px; padding: 16px; color: #1a1a1a; }
+      h1, h2 { margin-bottom: 8px; }
+      h2 { font-size: 1.2rem; margin-top: 24px; }
+      ul { padding: 0; margin: 8px 0 0; }
+      li {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        list-style: none;
+        margin: 8px 0;
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      input { font-size: 16px; padding: 8px; width: 100%; box-sizing: border-box; }
+      button {
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background: #fff;
+        cursor: pointer;
+        font-size: 14px;
+        padding: 6px 12px;
+        white-space: nowrap;
+      }
+      button:hover:not(:disabled) { background: #f4f4f4; }
+      button:disabled { color: #666; background: #f7f7f7; cursor: default; }
+      button.remove { border-color: #e0b4b4; color: #901c1c; }
+      button.remove:hover:not(:disabled) { background: #fdf2f2; }
+      .empty { color: #666; font-size: 14px; margin: 8px 0; }
+      .error {
+        background: #fdf2f2;
+        border: 1px solid #e0b4b4;
+        border-radius: 6px;
+        color: #901c1c;
+        font-size: 14px;
+        margin: 12px 0;
+        padding: 8px 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Jobs</h1>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section aria-labelledby="saved-heading">
+      <h2 id="saved-heading">Saved jobs (<span id="saved-count">0</span>)</h2>
+      <p id="saved-empty" class="empty">No saved jobs yet.</p>
+      <ul id="saved-jobs"></ul>
+    </section>
+
+    <section aria-labelledby="all-jobs-heading">
+      <h2 id="all-jobs-heading">All jobs</h2>
+      <input id="search" placeholder="Search by title, company or place" aria-label="Search jobs" />
+      <p id="jobs-empty" class="empty" hidden>No matching jobs found.</p>
+      <ul id="jobs"></ul>
+    </section>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
